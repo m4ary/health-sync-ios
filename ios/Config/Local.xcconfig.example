@@ -1,0 +1,5 @@
+// Copied to Local.xcconfig (gitignored) the first time xcodegen runs.
+// Your 10-character Apple Developer Team ID: https://developer.apple.com/account
+DEVELOPMENT_TEAM =
+// Any identifier you own, unique to you.
+APP_BUNDLE_ID = com.example.healthsync

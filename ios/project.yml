@@ -1,0 +1,56 @@
+name: HealthSync
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  preGenCommand: "[ -f Config/Local.xcconfig ] || cp Config/Local.xcconfig.example Config/Local.xcconfig"
+packages:
+  PulsHealthSync:
+    path: Vendor/PulsHealthSync
+targets:
+  HealthSync:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    dependencies:
+      - package: PulsHealthSync
+    configFiles:
+      Debug: Config/Local.xcconfig
+      Release: Config/Local.xcconfig
+    entitlements:
+      path: HealthSync.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        CFBundleDisplayName: Health Sync
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSHealthShareUsageDescription: Health Sync reads your health data to upload it to the server you connect.
+        NSHealthUpdateUsageDescription: Health Sync does not write health data.
+        NSCameraUsageDescription: Health Sync uses the camera to scan your server's pairing code.
+        NSLocalNetworkUsageDescription: Health Sync connects to your server, which may be on your local network.
+        # Plain http only for local-network hosts; everything else needs https.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        # Must match the identifiers BackgroundSyncScheduler derives.
+        BGTaskSchedulerPermittedIdentifiers:
+          - $(PRODUCT_BUNDLE_IDENTIFIER).healthsync.catchup
+          - $(PRODUCT_BUNDLE_IDENTIFIER).backfill.*
+        UIBackgroundModes:
+          - processing
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        CURRENT_PROJECT_VERSION: 1
+        MARKETING_VERSION: "1.0"
+        GENERATE_INFOPLIST_FILE: false
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor

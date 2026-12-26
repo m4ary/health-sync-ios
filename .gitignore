@@ -1,0 +1,8 @@
+ios/Config/Local.xcconfig
+ios/*.xcodeproj
+ios/Info.plist
+ios/HealthSync.entitlements
+.build/
+DerivedData/
+.DS_Store
+.env
